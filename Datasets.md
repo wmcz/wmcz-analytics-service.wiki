@@ -1,4 +1,4 @@
-All datasets are available at https://wmcz.toolforge.org/datasets/periodic, and most of them can be queried via [Turnillo](https://wmcz-stats-turnilo.wmcloud.org/).
+All datasets are available at https://wmcz.toolforge.org/datasets/periodic, and most of them can be queried via [WMCZ Turnillo](https://wmcz-stats-turnilo.wmcloud.org/).
 
 # dashboard-data
 
@@ -6,9 +6,11 @@ Data about Wikimedia Czech Republic's courses, as contained in the [Outreach Das
 
 Aggregated data about individual courses are gathered by generator (contained in this repo; see above for details). Data about individual edits are computed in internal Wikimedia Foundation's analytics cluster, and the code is available in [wmcz-analytics-wmf-cluster](https://github.com/wmcz/wmcz-analytics-wmf-cluster).
 
-## Tables
+Availability: Most data is updated daily, `wmcz_outreach_dashboard_edits` is updated monthly.
 
-Not all tables are available in both `daily` and `monthly` datasets.
+Format: TSV files
+
+## Tables
 
 ### wmcz_outreach_dashboard_courses
 
@@ -65,3 +67,29 @@ Available columns:
 * `user_tenure_bucket`: user tenure, as-of end of course (can be `Under 1 day`, `1 to 7 days`, `7 to 30 days`, `30 to 90 days`, `90 days to 1 year`, `1 to 3 years`, `3 to 10 years`, `Over 10 years` or `Undefined`)
 *  `user_editcount_bucket`: user editcount bucket, as-of end of course (can be `1-4`, `5-99`, `100-999`, `1000-9999`, `10000+`)
 * `event_user_groups`: user groups the user is now (in JSON-encoded array)
+
+# web-posts
+
+Data about web posts made by Wikimedia Czech Republic on its [website](https://www.wikimedia.cz) or [blog](https://blog.wikimedia.cz).
+
+This dataset is available on daily basis.
+
+Format: TSV files, [SQL dump](https://wmcz.toolforge.org/datasets/periodic/web-posts/monthly/wmcz_web_posts_p.sql.gz)
+
+## Tables
+
+### blogposts
+
+Description: Blogposts at blog.wikimedia.cz
+
+### news_web
+
+Description: News published at www.wikimedia.cz
+
+### news_tags
+
+Description: Relationship table; tags assigned to news in `news_web`
+
+### news_categories
+
+Description: Relationship table; categories assigned to news in `news_web`
